@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tythus Software Solutions</title>
 <meta name="description" content="Tythus Software Solutions builds custom web applications for businesses: portals, internal tools and automation, built and maintained by Daan Vinken in Amsterdam.">
+<link rel="alternate" hreflang="en" href="https://www.tythus.com/">
+<link rel="alternate" hreflang="nl" href="https://www.tythus.com/nl/">
+<link rel="alternate" hreflang="x-default" href="https://www.tythus.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -47,6 +53,8 @@
   .btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .btn.primary:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
   .nav .btn { padding: 7px 14px; }
+  .nav .lang { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--ink-3); padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  .nav .lang:hover { color: var(--blue-ink); border-color: var(--blue); }
 
   /* intro */
   .intro { padding: 110px 0 90px; }
@@ -129,7 +137,7 @@
     .intro { padding: 70px 0 56px; }
     .services, .case, .about { grid-template-columns: 1fr; }
     .about { gap: 32px; }
-    .nav nav a:not(.btn) { display: none; }
+    .nav nav a:not(.btn):not(.lang) { display: none; }
     section { padding: 56px 0; }
     .case .copy, .case .visual { padding: 26px; }
   }
@@ -159,6 +167,7 @@
       <a href="#services">Services</a>
       <a href="#work">Work</a>
       <a href="#about">Who we are</a>
+      <a class="lang" href="nl/" hreflang="nl" lang="nl" title="Nederlands">NL</a>
       <a class="btn" href="#contact">Get in touch</a>
     </nav>
   </div>
