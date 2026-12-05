@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tythus Software Solutions</title>
+<meta name="description" content="Tythus Software Solutions builds custom web applications for businesses: portals, internal tools and automation, built and maintained by Daan Vinken in Amsterdam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #121417; --ink-2: #444a52; --ink-3: #737a84;
+    --paper: #f6f4ef; --paper-2: #eeebe4; --line: #dedad1;
+    --blue: #3484dd; --blue-ink: #1f5fa8; --blue-wash: #e3edf9;
+    --display: "Oswald", "Arial Narrow", sans-serif;
+    --body: "Inter", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #eceae5; --ink-2: #b4b8be; --ink-3: #868c95;
+      --paper: #111316; --paper-2: #171a1e; --line: #272b31;
+      --blue: #5a9ff0; --blue-ink: #8dbdf6; --blue-wash: #16263a;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--body); font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 28px; }
+  .label { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+
+  /* nav */
+  header.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  header.nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 20px; height: 26px; }
+  .brand b { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: .06em; }
+  .nav nav { display: flex; gap: 26px; font-size: 14px; color: var(--ink-2); align-items: center; }
+  .nav nav a:hover { color: var(--blue-ink); }
+
+  /* buttons */
+  .btn { display: inline-block; font-size: 14px; font-weight: 500; padding: 10px 18px; border: 1px solid var(--line); border-radius: 99px; transition: border-color .15s, color .15s, background .15s; }
+  .btn:hover { border-color: var(--blue); color: var(--blue-ink); }
+  .btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn.primary:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .nav .btn { padding: 7px 14px; }
+
+  /* intro */
+  .intro { padding: 110px 0 90px; }
+  .intro h1 { font-family: var(--display); font-weight: 600; text-transform: uppercase; font-size: clamp(44px, 7vw, 76px); line-height: 1.02; letter-spacing: .01em; max-width: 15ch; }
+  .intro h1 span { color: var(--blue); }
+  .intro p { font-size: 19px; color: var(--ink-2); margin-top: 22px; max-width: 46ch; }
+  .links { display: flex; gap: 10px; margin-top: 32px; flex-wrap: wrap; }
+
+  /* sections */
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: var(--display); font-weight: 600; text-transform: uppercase; font-size: 30px; letter-spacing: .02em; margin-bottom: 32px; }
+
+  /* services */
+  .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .service { padding: 26px; border: 1px solid var(--line); border-radius: 12px; }
+  .service .num { font-family: var(--mono); font-size: 12px; color: var(--blue-ink); }
+  .service h3 { font-size: 17px; font-weight: 600; margin: 14px 0 8px; }
+  .service p { font-size: 15px; color: var(--ink-2); }
+
+  /* case */
+  .case { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--paper-2); }
+  .case .copy { padding: 36px; }
+  .case h3 { font-size: 22px; font-weight: 600; margin: 10px 0 10px; }
+  .case .copy > p { color: var(--ink-2); font-size: 15.5px; }
+  .case ul { list-style: none; margin-top: 18px; display: grid; gap: 7px; }
+  .case li { display: flex; gap: 10px; font-size: 15px; }
+  .case li::before { content: "→"; color: var(--blue); font-family: var(--mono); }
+  .case .stats { display: flex; gap: 40px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .case .stat b { display: block; font-family: var(--display); font-size: 30px; font-weight: 500; line-height: 1.1; }
+  .case .stat span { font-size: 13px; color: var(--ink-3); }
+  .case .visual { background: var(--blue-wash); display: flex; align-items: center; justify-content: center; padding: 36px; }
+  .mock { width: 100%; max-width: 400px; background: var(--paper); border-radius: 10px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 24px 50px -28px rgba(20,40,80,.35); }
+  .mock .top { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+  .pill { font-family: var(--mono); font-size: 11px; font-weight: 400; padding: 3px 9px; border-radius: 99px; background: var(--blue-wash); color: var(--blue-ink); }
+  .mock .bars { display: flex; align-items: flex-end; gap: 9px; height: 100px; padding: 16px 16px 0; }
+  .mock .bars div { flex: 1; background: var(--blue); border-radius: 3px 3px 0 0; opacity: .85; }
+  .mock .bars div:nth-child(even) { opacity: .45; }
+  .mock table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 14px; }
+  .mock td { padding: 9px 16px; border-top: 1px solid var(--line); }
+  .mock td:last-child { text-align: right; font-family: var(--mono); font-size: 12px; }
+  .ok { color: #2f8f5b; } .wait { color: #b7832a; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; }
+  .about p { color: var(--ink-2); font-size: 16.5px; margin-bottom: 14px; }
+  .about p:first-child { color: var(--ink); font-size: 19px; }
+  .facts { display: grid; gap: 0; align-content: start; }
+  .facts > div:not(.founder) { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .facts > div:not(.founder) span:first-child { color: var(--ink-3); }
+  .oss { margin-top: 28px; }
+  .founder { display: flex; align-items: center; gap: 14px; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
+  .founder .avatar { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-wash); color: var(--blue-ink); font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: .04em; flex: none; }
+  .founder b { display: block; font-size: 18px; font-weight: 600; }
+  .founder span { font-size: 14px; color: var(--ink-3); }
+  .oss-stats { display: flex; gap: 12px; margin-top: 10px; }
+  .oss-stats a { flex: 1; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; transition: border-color .15s; }
+  .oss-stats a:hover { border-color: var(--blue); }
+  .oss-stats b { display: block; font-family: var(--display); font-weight: 500; font-size: 28px; line-height: 1.1; }
+  .oss-stats span { font-size: 13px; color: var(--ink-3); }
+  .oss ul { list-style: none; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .oss li a { display: inline-block; font-size: 13.5px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper-2); transition: border-color .15s, color .15s; }
+  .oss li a:hover { border-color: var(--blue); color: var(--blue-ink); }
+
+  /* contact */
+  .contact { text-align: center; padding: 96px 0; }
+  .contact h2 { font-size: clamp(36px, 5vw, 52px); margin-bottom: 14px; }
+  .contact p { color: var(--ink-2); max-width: 44ch; margin: 0 auto; }
+  .contact .links { justify-content: center; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+  footer .wrap { display: flex; justify-content: space-between; }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 800px) {
+    .intro { padding: 70px 0 56px; }
+    .services, .case, .about { grid-template-columns: 1fr; }
+    .about { gap: 32px; }
+    .nav nav a:not(.btn) { display: none; }
+    section { padding: 56px 0; }
+    .case .copy, .case .visual { padding: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 52 68">
+    <g fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 3c-5 0-7 3-7 8v10c0 4-2 6-5 6 3 0 5 2 5 6v8c0 5 2 8 7 8"/>
+      <path d="M38 3c5 0 7 3 7 8v10c0 4 2 6 5 6-3 0-5 2-5 6v8c0 5-2 8-7 8"/>
+      <path d="M30 6 22 46"/>
+    </g>
+    <g fill="var(--ink)">
+      <rect x="13" y="53" width="26" height="3.4" rx="1"/>
+      <rect x="13" y="58.6" width="26" height="3.4" rx="1"/>
+      <path d="M17 64h18c0 2.4-3 4-9 4s-9-1.6-9-4z"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg><use href="#mark"/></svg><b>TYTHUS</b></a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#about">Who we are</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="intro">
+    <div class="wrap">
+      <div class="label">Tythus Software Solutions · Amsterdam</div>
+      <h1 style="margin-top:16px">Custom web applications for <span>your business</span></h1>
+      <p>We build software around how your company actually works, from client portals to automated admin, and advise on the technical decisions behind it.</p>
+      <div class="links">
+        <a class="btn primary" href="#contact">Discuss your project</a>
+        <a class="btn" href="#work">See an example</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2 class="reveal">What we do</h2>
+      <div class="services">
+        <div class="service reveal">
+          <div class="num">01</div>
+          <h3>Web applications &amp; portals</h3>
+          <p>Portals for clients, employees or partners, each with their own login and permissions.</p>
+        </div>
+        <div class="service reveal">
+          <div class="num">02</div>
+          <h3>Process automation</h3>
+          <p>Invoices, reports, reminders and documents generated automatically, connected to the tools you already use.</p>
+        </div>
+        <div class="service reveal">
+          <div class="num">03</div>
+          <h3>Hosting &amp; maintenance</h3>
+          <p>Secure hosting, backups and monitoring, plus ongoing support as your business changes.</p>
+        </div>
+        <div class="service reveal">
+          <div class="num">04</div>
+          <h3>Technical advisory</h3>
+          <p>Independent advice on system architecture, cloud and on-premises infrastructure, and IoT and connected-device platforms. We help you choose and review the right approach before you invest in it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2 class="reveal">Example project</h2>
+      <article class="case reveal">
+        <div class="copy">
+          <div class="label">Staffing agency · since 2021</div>
+          <h3>Back-office platform for a staffing agency</h3>
+          <p>Replaced spreadsheets and manual paperwork with a single platform for the agency, its client companies and its employees.</p>
+          <ul>
+            <li>Online hour registration with automatic reminders</li>
+            <li>Invoices and credit notes generated from approved hours</li>
+            <li>Employee records, documents and payslips in one place</li>
+            <li>Email and SMS notifications, no manual follow-up</li>
+          </ul>
+          <div class="stats">
+            <div class="stat"><b>5 yrs</b><span>in daily use</span></div>
+            <div class="stat"><b>3</b><span>user roles</span></div>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="mock" aria-hidden="true">
+            <div class="top">Hours this week <span class="pill">admin</span></div>
+            <div class="bars">
+              <div style="height:72%"></div><div style="height:88%"></div><div style="height:64%"></div>
+              <div style="height:96%"></div><div style="height:80%"></div><div style="height:22%"></div><div style="height:8%"></div>
+            </div>
+            <table>
+              <tr><td>Invoice 2026-0412</td><td class="ok">sent</td></tr>
+              <tr><td>Hours · 14 employees</td><td class="ok">approved</td></tr>
+              <tr><td>Payslips · November</td><td class="wait">syncing</td></tr>
+            </table>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2 class="reveal">Who we are</h2>
+      <div class="about">
+        <div class="reveal">
+          <p>Tythus Software Solutions is an Amsterdam software company building web applications for businesses since 2021.</p>
+          <p>We apply the reliability and security standards of large-scale infrastructure to software for smaller companies. Clients work directly with the engineers who build their product, from the first conversation to long-term support.</p>
+        </div>
+        <div class="reveal">
+          <div class="facts">
+            <div class="founder">
+              <div class="avatar" aria-hidden="true">DV</div>
+              <div><b>Daan Vinken</b><span>Founder</span></div>
+            </div>
+            <div><span>Currently</span><span>Staff SRE, Tesla</span></div>
+            <div><span>Previously</span><span>Infrastructure, Adyen</span></div>
+            <div><span>Education</span><span>MSc Computer Science, UvA / VU</span></div>
+          </div>
+          <div class="oss">
+            <div class="label">Open source contributions</div>
+            <div class="oss-stats">
+              <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Adaanvinken+-user%3Adaanvinken" target="_blank" rel="noopener"><b data-gh="is:pr is:merged">47</b><span>PRs merged</span></a>
+              <a href="https://github.com/issues?q=is%3Aissue+author%3Adaanvinken+-user%3Adaanvinken" target="_blank" rel="noopener"><b data-gh="is:issue">27</b><span>issues opened</span></a>
+            </div>
+            <ul>
+              <li><a href="https://github.com/valkey-io/valkey-helm" target="_blank" rel="noopener">Valkey (maintainer)</a></li>
+              <li><a href="https://github.com/runatlantis/atlantis" target="_blank" rel="noopener">Atlantis</a></li>
+              <li><a href="https://github.com/envoyproxy/gateway" target="_blank" rel="noopener">Envoy Gateway</a></li>
+              <li><a href="https://github.com/cilium/cilium" target="_blank" rel="noopener">Cilium</a></li>
+              <li><a href="https://github.com/cloudnative-pg/cloudnative-pg" target="_blank" rel="noopener">CloudNativePG</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap reveal">
+      <h2>Have a project in mind?</h2>
+      <p>Tell us what you need. We'll reply with an honest view on whether custom software is the right fit.</p>
+      <div class="links">
+        <a class="btn primary" href="mailto:daanvinken@tythus.com">daanvinken@tythus.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/daanvinken/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr">2026</span> Tythus Software Solutions</span><span>Amsterdam, NL</span></div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Live open source counters from the GitHub search API; the numbers in the HTML are the fallback.
+  document.querySelectorAll('[data-gh]').forEach(async el => {
+    const q = `${el.dataset.gh} author:daanvinken -user:daanvinken`;
+    try {
+      const r = await fetch(`https://api.github.com/search/issues?per_page=1&q=${encodeURIComponent(q)}`);
+      if (!r.ok) return;
+      const { total_count } = await r.json();
+      if (Number.isFinite(total_count)) el.textContent = total_count;
+    } catch {}
+  });
+</script>
+</body>
+</html>
