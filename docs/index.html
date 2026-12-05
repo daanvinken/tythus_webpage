@@ -89,8 +89,9 @@
   .service p { font-size: 15px; color: var(--ink-2); }
 
   /* case */
-  .case { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--paper-2); }
-  .case .copy { padding: 36px; }
+  .case { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--paper-2); }
+  .case .copy { padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .case .copy ul { margin-top: 0; }
   .case h3 { font-size: 22px; font-weight: 600; margin: 10px 0 10px; }
   .case .copy > p { color: var(--ink-2); font-size: 15.5px; }
   .case ul { list-style: none; margin-top: 18px; display: grid; gap: 7px; }
@@ -99,17 +100,11 @@
   .case .stats { display: flex; gap: 40px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
   .case .stat b { display: block; font-family: var(--display); font-size: 30px; font-weight: 500; line-height: 1.1; }
   .case .stat span { font-size: 13px; color: var(--ink-3); }
-  .case .visual { background: var(--blue-wash); display: flex; align-items: center; justify-content: center; padding: 36px; }
-  .mock { width: 100%; max-width: 400px; background: var(--paper); border-radius: 10px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 24px 50px -28px rgba(20,40,80,.35); }
-  .mock .top { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
-  .pill { font-family: var(--mono); font-size: 11px; font-weight: 400; padding: 3px 9px; border-radius: 99px; background: var(--blue-wash); color: var(--blue-ink); }
-  .mock .bars { display: flex; align-items: flex-end; gap: 9px; height: 100px; padding: 16px 16px 0; }
-  .mock .bars div { flex: 1; background: var(--blue); border-radius: 3px 3px 0 0; opacity: .85; }
-  .mock .bars div:nth-child(even) { opacity: .45; }
-  .mock table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 14px; }
-  .mock td { padding: 9px 16px; border-top: 1px solid var(--line); }
-  .mock td:last-child { text-align: right; font-family: var(--mono); font-size: 12px; }
-  .ok { color: #2f8f5b; } .wait { color: #b7832a; }
+  .shot { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 24px 50px -28px rgba(20,40,80,.35); transition: transform .2s, box-shadow .2s; }
+  .shot:hover { transform: translateY(-2px); box-shadow: 0 30px 60px -30px rgba(20,40,80,.45); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot-wide { margin-top: 18px; display: grid; gap: 18px; }
+  .shot-wide figcaption { margin-top: 12px; font-size: 13px; color: var(--ink-3); text-align: center; }
 
   /* about */
   .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; }
@@ -151,7 +146,7 @@
     .about { gap: 32px; }
     .nav nav a:not(.btn):not(.lang) { display: none; }
     section { padding: 56px 0; }
-    .case .copy, .case .visual { padding: 26px; }
+    .case .copy { padding: 26px; grid-template-columns: 1fr; gap: 20px; }
   }
 </style>
 </head>
@@ -227,9 +222,12 @@
       <h2 class="reveal">Example project</h2>
       <article class="case reveal">
         <div class="copy">
+          <div>
           <div class="label">Staffing agency · since 2021</div>
           <h3>Back-office platform for a staffing agency</h3>
           <p>Replaced spreadsheets and manual paperwork with a single platform for the agency, its client companies and its employees.</p>
+          </div>
+          <div>
           <ul>
             <li>Online hour registration with automatic reminders</li>
             <li>Invoices and credit notes generated from approved hours</li>
@@ -240,22 +238,18 @@
             <div class="stat"><b>5 yrs</b><span>in daily use</span></div>
             <div class="stat"><b>3</b><span>user roles</span></div>
           </div>
-        </div>
-        <div class="visual">
-          <div class="mock" aria-hidden="true">
-            <div class="top">Hours this week <span class="pill">admin</span></div>
-            <div class="bars">
-              <div style="height:72%"></div><div style="height:88%"></div><div style="height:64%"></div>
-              <div style="height:96%"></div><div style="height:80%"></div><div style="height:22%"></div><div style="height:8%"></div>
-            </div>
-            <table>
-              <tr><td>Invoice 2026-0412</td><td class="ok">sent</td></tr>
-              <tr><td>Hours · 14 employees</td><td class="ok">approved</td></tr>
-              <tr><td>Payslips · November</td><td class="wait">syncing</td></tr>
-            </table>
           </div>
         </div>
       </article>
+      <figure class="shot-wide reveal">
+        <a class="shot" href="img/portal-dashboard.webp" target="_blank" rel="noopener">
+          <img src="img/portal-dashboard.webp" alt="Hours dashboard of the staffing agency portal, with registered hours per month and employees nearing contract takeover" width="1600" height="845" loading="lazy">
+        </a>
+        <a class="shot" href="img/portal-invoices.webp" target="_blank" rel="noopener">
+          <img src="img/portal-invoices.webp" alt="Invoice overview of the staffing agency portal, with invoices per week, their status and hours still to invoice" width="1800" height="1202" loading="lazy">
+        </a>
+        <figcaption>Hours dashboard and invoice overview. Screenshots show demo data.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -284,7 +278,7 @@
               <a href="https://github.com/issues?q=is%3Aissue+author%3Adaanvinken+-user%3Adaanvinken" target="_blank" rel="noopener"><b data-gh="is:issue">27</b><span>issues opened</span></a>
             </div>
             <ul>
-              <li><a href="https://github.com/valkey-io/valkey-helm" target="_blank" rel="noopener">Valkey (maintainer)</a></li>
+              <li><a href="https://github.com/valkey-io/valkey-operator" target="_blank" rel="noopener">Valkey (maintainer)</a></li>
               <li><a href="https://github.com/runatlantis/atlantis" target="_blank" rel="noopener">Atlantis</a></li>
               <li><a href="https://github.com/envoyproxy/gateway" target="_blank" rel="noopener">Envoy Gateway</a></li>
               <li><a href="https://github.com/cilium/cilium" target="_blank" rel="noopener">Cilium</a></li>
