@@ -60,7 +60,9 @@
   h2 { font-family: var(--display); font-weight: 600; text-transform: uppercase; font-size: 30px; letter-spacing: .02em; margin-bottom: 32px; }
 
   /* services */
-  .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .service .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .service .tags li { font-size: 12.5px; padding: 3px 10px; border-radius: 99px; background: var(--blue-wash); color: var(--blue-ink); }
   .service { padding: 26px; border: 1px solid var(--line); border-radius: 12px; }
   .service .num { font-family: var(--mono); font-size: 12px; color: var(--blue-ink); }
   .service h3 { font-size: 17px; font-weight: 600; margin: 14px 0 8px; }
@@ -167,7 +169,7 @@
     <div class="wrap">
       <div class="label">Tythus Software Solutions · Amsterdam</div>
       <h1 style="margin-top:16px">Custom web applications for <span>your business</span></h1>
-      <p>We build software around how your company actually works, from client portals to automated admin, and advise on the technical decisions behind it.</p>
+      <p>We build software around how your company works, connect it to the tools you already use, and advise on the technical decisions behind it.</p>
       <div class="links">
         <a class="btn primary" href="#contact">Discuss your project</a>
         <a class="btn" href="#work">See an example</a>
@@ -180,24 +182,20 @@
       <h2 class="reveal">What we do</h2>
       <div class="services">
         <div class="service reveal">
-          <div class="num">01</div>
+          <div class="num">01 — Build</div>
           <h3>Web applications &amp; portals</h3>
-          <p>Portals for clients, employees or partners, each with their own login and permissions.</p>
+          <p>Software for clients, employees or partners, each with their own login and permissions.</p>
         </div>
         <div class="service reveal">
-          <div class="num">02</div>
-          <h3>Process automation</h3>
-          <p>Invoices, reports, reminders and documents generated automatically, connected to the tools you already use.</p>
+          <div class="num">02 — Connect</div>
+          <h3>Integrations &amp; automation</h3>
+          <p>Connect to the tools you already use and automate the routine work.</p>
+          <ul class="tags"><li>Cloud document storage</li><li>SMS &amp; WhatsApp</li><li>E-signatures</li><li>Invoices &amp; reports</li></ul>
         </div>
         <div class="service reveal">
-          <div class="num">03</div>
-          <h3>Hosting &amp; maintenance</h3>
-          <p>Secure hosting, backups and monitoring, plus ongoing support as your business changes.</p>
-        </div>
-        <div class="service reveal">
-          <div class="num">04</div>
-          <h3>Technical advisory</h3>
-          <p>Independent advice on system architecture, cloud and on-premises infrastructure, and IoT and connected-device platforms. We help you choose and review the right approach before you invest in it.</p>
+          <div class="num">03 — Advise</div>
+          <h3>Advisory &amp; maintenance</h3>
+          <p>Advice on system design, infrastructure and IoT platforms, plus secure hosting and ongoing support once you're live.</p>
         </div>
       </div>
     </div>
