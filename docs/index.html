@@ -120,7 +120,13 @@
   .facts > div:not(.founder) span:first-child { color: var(--ink-3); }
   .oss { margin-top: 28px; }
   .founder { display: flex; align-items: center; gap: 14px; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
-  .founder .avatar { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-wash); color: var(--blue-ink); font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: .04em; flex: none; }
+  .founder .avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--line); }
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+  .proof div { padding: 16px; border: 1px solid var(--line); border-radius: 10px; }
+  .proof b { display: block; font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.1; }
+  .proof span { font-size: 13px; color: var(--ink-3); line-height: 1.4; display: block; margin-top: 4px; }
+  .about .proof-note { font-size: 13px; color: var(--ink-3); margin: 10px 0 0; }
+  @media (max-width: 800px) { .proof { grid-template-columns: 1fr 1fr 1fr; } .proof b { font-size: 24px; } }
   .founder b { display: block; font-size: 18px; font-weight: 600; }
   .founder span { font-size: 14px; color: var(--ink-3); }
   .oss-stats { display: flex; gap: 12px; margin-top: 10px; }
@@ -266,15 +272,20 @@
         <div class="reveal">
           <p>Tythus Software Solutions is an Amsterdam software company building web applications for businesses since 2021.</p>
           <p>We apply the reliability and security standards of large-scale infrastructure to software for smaller companies. Clients work directly with the engineers who build their product, from the first conversation to long-term support.</p>
+          <div class="proof">
+            <div><b>500+</b><span>production databases on Kubernetes</span></div>
+            <div><b>70+</b><span>Kubernetes clusters across 12 data centres</span></div>
+            <div><b>Millions</b><span>of concurrent connections</span></div>
+          </div>
+          <p class="proof-note">Scale the founder has run in previous roles at Tesla and Adyen.</p>
         </div>
         <div class="reveal">
           <div class="facts">
             <div class="founder">
-              <div class="avatar" aria-hidden="true">DV</div>
+              <img class="avatar" src="daan.jpg" alt="Daan Vinken" width="72" height="72">
               <div><b>Daan Vinken</b><span>Founder</span></div>
             </div>
-            <div><span>Currently</span><span>Staff SRE, Tesla</span></div>
-            <div><span>Previously</span><span>Infrastructure, Adyen</span></div>
+            <div><span>Background</span><span>Tesla, Adyen</span></div>
             <div><span>Education</span><span>MSc Computer Science, UvA / VU</span></div>
           </div>
           <div class="oss">
